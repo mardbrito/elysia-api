@@ -5,6 +5,7 @@ import { db } from "@/db";
 
 export const auth = betterAuth({
   basePath: "/auth",
+  trustedOrigins: ["http://localhost:5173"],
   plugins: [openAPI()],
   database: drizzleAdapter(db, {
     provider: "pg",
