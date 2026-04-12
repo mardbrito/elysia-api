@@ -1,4 +1,4 @@
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   pgTable,
   text,
@@ -7,6 +7,17 @@ import {
   index,
   uuid,
 } from "drizzle-orm/pg-core";
+
+export const books = pgTable("books", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  title: text("title").notNull(),
+  author: text("author").notNull().unique(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at")
+    .notNull()
+    .notNull()
+    .default(sql`now()`),
+});
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),

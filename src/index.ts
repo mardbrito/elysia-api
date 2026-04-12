@@ -3,14 +3,15 @@ import { openapi } from "@elysiajs/openapi";
 import { z } from "zod";
 import { betterAuthPlugin, OpenAPI } from "./plugins/better-auth";
 import { cors } from "@elysiajs/cors";
+import { booksRoute } from "./routes/books";
 
 const app = new Elysia()
   .use(
     cors({
       origin: "http://localhost:5173",
       methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-      credentials: true,
-      allowedHeaders: ["Content-Type", "Authorization"],
+      // credentials: true,
+      // allowedHeaders: ["Content-Type", "Authorization"],
     }),
   )
   .use(
@@ -50,6 +51,7 @@ const app = new Elysia()
       },
     },
   )
+  .use(booksRoute)
   .listen(3000);
 
 console.log(

@@ -1,0 +1,15 @@
+GET http://localhost:3000/books
+###
+GET http://localhost:3000/books/e3207e27-eaa9-4f28-81f0-71f35abf49fe
+###
+GET http://localhost:3000/users/1
+###
+POST http://localhost:3000/api/auth/sign-in/email
+Content-Type: application/json
+
+{
+  "email": "marcelo@email.com",
+  "password": "binarios"
+}
+ 
+//qxcdwqBYcFLLepxvRtK67qdnc8WjQx9v
